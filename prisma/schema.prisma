@@ -1,0 +1,51 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Category {
+  do
+  important
+  delegate
+  delete
+}
+
+model Task {
+  id    String   @id @default(cuid())
+  title String
+  desc  String   @default("")
+  type  String
+  due   String   @default("")
+  cat   Category @default(do)
+  link  String   @default("")
+  done  Boolean  @default(false)
+
+  // R2 object key
+  imageKey String?
+  imageUrl String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([done, due])
+}
+
+/// One row per taped photo frame the user has customised. A slot with no row
+/// falls back to the built-in duck drawing in src/lib/photos.ts, so the wall is
+/// never empty and a reset is just a DELETE.
+model Photo {
+  /// Slot key from PHOTO_SLOT_KEYS — the frame this picture is taped into.
+  slot String @id
+
+  // R2 object key
+  imageKey String?
+  imageUrl String?
+  caption  String @default("")
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

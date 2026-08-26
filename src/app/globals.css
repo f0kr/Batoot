@@ -1,0 +1,156 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Extra-small breakpoint for narrow phones. */
+  --breakpoint-xs: 26rem;
+
+  /* Surfaces */
+  --color-scrim: #4a3a1e; /* overlay tint behind drawer + modal */
+  --color-screen: #fffcf2;
+  --color-rail: #fff5da;
+  --color-card: #ffffff;
+  --color-field: #fffdf6;
+
+  /* Yellows */
+  --color-duck: #f7bd24;
+  --color-duck-deep: #e8a70b;
+  --color-duck-link: #a9660a;
+  --color-duck-soft: #ffefc0;
+  --color-duck-wash: #fdf3dc;
+  --color-duck-tint: #fff5da;
+  --color-duck-glow: #fffaea;
+
+  /* Tape holding the photos up */
+  --color-tape: #f8d979;
+  --color-tape-edge: #eec457;
+
+  /* Lines */
+  --color-line: #f4e2b8;
+  --color-line-soft: #f8ecd0;
+  --color-line-dash: #efce80;
+  --color-line-image: #f1dcaa;
+
+  /* Ink */
+  --color-ink: #3f2c12;
+  --color-ink-strong: #4d3616;
+  --color-ink-heading: #7b5510;
+  --color-ink-muted: #9a7c4a;
+  --color-ink-faint: #b09262;
+  --color-ink-rail: #8b6f42;
+  --color-ink-body: #8a7350;
+  --color-ink-placeholder: #c6ad83;
+  --color-ink-x: #d7c39c;
+
+  /* Bubbles */
+  --color-bubble: #f2c95f;
+  --color-bubble-soft: #f8dc9a;
+  --color-bubble-mid: #f0b21f;
+  --color-bubble-pale: #f6d488;
+  --color-track: #fbeccb;
+  --color-search-icon: #dda528;
+
+  /* Done column (pond) */
+  --color-pond: #4f9e8c;
+  --color-pond-hover: #3f8a79;
+  --color-pond-surface: #f4fbf9;
+  --color-pond-line: #dcefea;
+  --color-pond-line-soft: #cde6df;
+  --color-pond-wash: #e8f4f1;
+  --color-pond-chip: #e6f4f0;
+  --color-pond-ink: #5c8279;
+  --color-pond-ink-soft: #86a79f;
+  --color-pond-ink-faint: #93b0a9;
+  --color-pond-x: #b7d0c9;
+  --color-pond-leaf: #a8d2c7;
+
+  /* Due states */
+  --color-overdue: #c2472f;
+  --color-overdue-bg: #fdeae4;
+  --color-due-bg: #f8f3e8;
+
+  /* Categories */
+  --color-cat-do: #a96a05;
+  --color-cat-do-bg: #fff1cf;
+  --color-cat-important: #c0402c;
+  --color-cat-important-bg: #ffe6de;
+  --color-cat-delegate: #3f6ea9;
+  --color-cat-delegate-bg: #e6effa;
+  --color-cat-delete: #7f7565;
+  --color-cat-delete-bg: #f2efe8;
+
+  /* Type */
+  --font-sans: var(--font-nunito), system-ui, sans-serif;
+  --font-display: var(--font-fredoka), cursive;
+
+  /* Motion */
+  --animate-bob: bob 3s ease-in-out infinite;
+
+  @keyframes bob {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+}
+
+@layer base {
+  body {
+    background: var(--color-screen);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible,
+  button:focus-visible {
+    outline: 2px solid #edb327;
+    outline-offset: 1px;
+  }
+
+  ::placeholder {
+    color: var(--color-ink-placeholder);
+  }
+}
+
+@utility scroll-pond {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-dash) transparent;
+
+  &::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  &::-webkit-scrollbar-thumb {
+    background: var(--color-line-dash);
+    border-radius: 99px;
+  }
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+}
+
+/*
+ * A strip of washi tape. Two of these hold every photo up; the parent supplies
+ * the position and rotation so each corner can sit differently.
+ */
+@utility tape {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-tape) 72%, transparent),
+    color-mix(in srgb, var(--color-tape-edge) 72%, transparent)
+  );
+  box-shadow: 0 1px 2px rgba(120, 88, 20, 0.14);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
